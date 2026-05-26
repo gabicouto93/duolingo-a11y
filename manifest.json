@@ -1,0 +1,55 @@
+{
+    "manifest_version": 3,
+    "name": "Duolingo A11y",
+    "version": "1.1.0",
+    "description": "Melhora a acessibilidade do Duolingo para usuários de leitores de tela",
+    "permissions": [],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://*.duolingo.com/*"],
+            "js": ["modules/chess.js"],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+            "matches": ["*://*.duolingo.com/*"],
+            "js": [
+                "modules/core.js",
+                "modules/global.js",
+                "modules/home.js",
+                "modules/section-details.js",
+                "modules/sections.js",
+                "modules/practice.js",
+                "modules/lesson.js",
+                "modules/slides.js",
+                "modules/stories.js",
+                "modules/streaks.js",
+                "modules/characters.js",
+                "modules/choose-course.js",
+                "modules/shop.js",
+                "modules/quests.js",
+                "modules/leagues.js",
+                "modules/profile.js",
+                "modules/guidebook.js",
+                "modules/main.js"
+            ],
+            "css": ["content.css"],
+            "run_at": "document_idle",
+            "world": "MAIN"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["novidades.html"],
+            "matches": ["*://*.duolingo.com/*"]
+        }
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

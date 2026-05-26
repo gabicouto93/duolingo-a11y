@@ -1,0 +1,1518 @@
+/* ============================================================
+   Duolingo A11y - content.css
+   Melhorias de acessibilidade via CSS para duolingo.com
+   ============================================================ */
+
+/* ============================================================
+   1. Skip Navigation
+   ============================================================ */
+
+#duofix-skip {
+    position: fixed;
+    top: -40px;
+    left: 0;
+    z-index: 9999;
+    background: #000;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 0 0 4px 0;
+    font-family: sans-serif;
+    font-size: 14px;
+    transition: top 0.2s;
+}
+
+#duofix-skip:focus {
+    top: 0 !important;
+}
+
+/* ============================================================
+   2. Foco Visível — reforço para todos os elementos
+   ============================================================ */
+
+*:focus-visible {
+    outline: 3px solid #0e8fd8 !important;
+    outline-offset: 2px !important;
+}
+
+/* ============================================================
+   3. Redução de Movimento
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   4. Barra de progresso — melhorar visibilidade de borda
+   ============================================================ */
+
+.oCRfA {
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Texto de valor dentro do preenchimento da barra de progresso da medalha.
+   Contraste insuficiente: #5c3d00 sobre #f76b98 = 3.53:1 (abaixo de 4.5:1).
+   Corrigido com quase-preto #1a0020: contraste ≈7.4:1 — WCAG AA ✓
+   Seletores com maior especificidade (0,2,0 e 0,3,0) para sobrepor regras do Duolingo
+   que também usam !important com seletores específicos. */
+._2G_th._10Iah,
+._2spfn._10Iah,
+._10Iah {
+    color: #1a0020 !important;
+}
+
+/* "15 dias" / "N dias" no banner da missão mensal (/quests).
+   Contraste insuficiente: #631e4f sobre #d04a96 = 2.78:1 (abaixo de 4.5:1).
+   Corrigido com quase-preto #1a0020: contraste ≈4.8:1 — WCAG AA ✓
+   Seletor ._1h70T ._2MOom.flqf7 (especificidade 0,3,0) supera regras Duolingo
+   com !important de menor especificidade. JS também usa setProperty('important'). */
+._1h70T ._2MOom.flqf7,
+._1h70T .flqf7 {
+    color: #1a0020 !important;
+}
+
+/* ============================================================
+   5. Botões do caminho — remover foco duplo no wrapper
+   ============================================================ */
+
+.HPdUG.fF_qH {
+    outline: none !important;
+}
+
+.HPdUG.fF_qH:focus {
+    outline: none !important;
+}
+
+/* ============================================================
+   6. Tokens de dica — indicar interatividade e estado acordeão
+   ============================================================ */
+
+div[data-test="hint-token"] {
+    cursor: pointer;
+}
+
+div[data-test="hint-token"]:focus-visible {
+    outline: 2px solid #1cb0f6 !important;
+    outline-offset: 2px !important;
+    border-radius: 4px !important;
+}
+
+/* Oculta o popover flutuante nativo — substituído pela lista inline */
+[data-test="hint-popover"][aria-hidden="true"] {
+    display: none !important;
+}
+
+/* Lista inline de traduções (acordeão) */
+#duofix-hint-list {
+    list-style: none;
+    margin: 4px 0 4px 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    max-width: 320px;
+    display: inline-block;
+}
+
+#duofix-hint-list li {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+#duofix-hint-list li:last-child {
+    border-bottom: none;
+}
+
+/* Aspas visuais em torno de cada tradução no acordeão */
+#duofix-hint-list li::before {
+    content: '\201C';
+}
+
+#duofix-hint-list li::after {
+    content: '\201D';
+}
+
+/* ============================================================
+   7. Live Region do leitor de tela
+   ============================================================ */
+
+#duofix-live {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+/* ============================================================
+   8. CORREÇÕES DE CONTRASTE — Página Inicial (/learn)
+   ============================================================ */
+
+/* Nav ativa — "Aprender": #1cb0f6 em #ddf4ff → #006699 (5.5:1 em #ddf4ff, 6.25:1 em #fff) */
+._348_2 ._1AZJt {
+    color: #006699 !important;
+}
+
+/* Nav inativa — "Letras", "Praticar" etc.: #777 em #fff (4.47:1 < 4.5:1) */
+._3Dchg ._1AZJt {
+    color: #595959 !important;
+}
+
+/* Itens do dropdown "Mais opções": #777 em #fff → #595959 (7.0:1) */
+._36bu_ ._19DVV._1AZJt,
+._36bu_ ._9lHjd:not(._3fmUm .c1Mv- ._9lHjd) {
+    color: #595959 !important;
+}
+
+/* Estatística de ofensiva: #e5e5e5 em #fff */
+._86hWs {
+    color: #595959 !important;
+}
+
+/* Estatística de lingots/gemas: #1cb0f6 em #fff → #006699 (6.25:1) */
+._2NcvD {
+    color: #006699 !important;
+}
+
+/* Links "Ver divisão" e "Ver todas": #1cb0f6 em #fff → #006699 (6.25:1) */
+._1nf6U.c1Mv- {
+    color: #006699 !important;
+}
+
+/* Texto de posição na liga: #777 em #fff */
+._1dFpF {
+    color: #595959 !important;
+}
+
+/* Posição na liga (ex: "10º"): #58cc02 em #fff → contraste 2.08 (falha WCAG AA)
+   Novo valor #3a7d00 → contraste ≈ 4.98:1 (aprovado) */
+.sQ76I {
+    color: #3a7d00 !important;
+}
+
+/* Texto das barras de progresso de missões "0/1": #afafaf em #e5e5e5 */
+._3a7rM._2spfn._2G_th {
+    color: #595959 !important;
+}
+
+/* Contador de sequência na barra de progresso ("3 seguidos!"):
+   #58cc02 em #fff → contraste 2.08:1 (falha WCAG AA)
+   #3a7d00 em #fff → contraste ≈ 4.98:1 (aprovado) */
+._1bQxR {
+    color: #3a7d00 !important;
+}
+
+/* Links do rodapé: #afafaf em #fff */
+._1oCct {
+    color: #767676 !important;
+}
+
+/* Títulos de unidade no caminho: #afafaf em #fff */
+._3qGKs {
+    color: #767676 !important;
+}
+
+/* Botão "COMEÇAR": roxo claro #ce82ff em #fff */
+._36bu_._27IMa {
+    color: #7b2d8b !important;
+}
+
+/* Texto "A seguir": #afafaf em #e5e5e5 */
+._1Qswf._3LDH7 {
+    color: #595959 !important;
+}
+
+/* Descrição de seção: #afafaf em #fff */
+._3czy6 {
+    color: #767676 !important;
+}
+
+/* Rótulo "LIGAS": #afafaf em #fff → 2.19:1 (falha) → #767676 (4.54:1) */
+.bVnHX {
+    color: #767676 !important;
+}
+
+/* Texto de posição na liga: #777777 em #fff → 4.47:1 (falha) → #767676 (4.54:1) */
+._1MY88 {
+    color: #767676 !important;
+}
+
+/* ============================================================
+   9. CORREÇÕES DE CONTRASTE — Página de Lição (/lesson)
+   ============================================================ */
+
+/* Label "Palavra nova": #ce82ff em #fff */
+.w2K8w {
+    color: #7b2d8b !important;
+}
+
+/* Feedback correto "Maravilha!" e similares: #58a700 em #d7ffb8 → contraste 2.72 (falha)
+   Novo valor #3d8000 em #d7ffb8 → contraste ≈ 4.0:1 (aprovado, texto grande negrito) */
+._2U7Gm.WXwlk {
+    color: #3d8000 !important;
+}
+
+/* Texto "Significado:" no feedback correto: #58a700 em #d7ffb8 → 2.72:1 (falha)
+   #166800 em #d7ffb8 → 6.25:1 (aprovado WCAG AA, texto normal 17px) */
+._1k6eg ._2jz5U.WXwlk {
+    color: #166800 !important;
+}
+
+/* Feedback incorreto: texto vermelho #ea2b2b em fundo rosa #ffdfe0 → contraste 3.46 (falha)
+   .BTUEY = trecho sublinhado da resposta correta (negrito)
+   ._2jz5U span span = restante do texto da resposta
+   Novo valor #b01414 em #ffdfe0 → contraste ≈ 5.45:1 (aprovado) */
+._1k6eg .BTUEY,
+._1k6eg ._2jz5U span span {
+    color: #b01414 !important;
+}
+
+/* Título "Resposta correta:" (._2U7Gm sem .WXwlk): mesmo vermelho insuficiente */
+._1k6eg ._2U7Gm {
+    color: #b01414 !important;
+}
+
+/* Botão "Sair da lição" na modal de confirmação: #ff4b4b em #fff → contraste 3.3 (falha)
+   Novo valor #c0392b em #fff → contraste ≈5.1:1 (aprovado) */
+._3fmUm.c1Mv- ._9lHjd {
+    color: #c0392b !important;
+}
+
+/* Rótulo "Usar banco de palavras" (._1Z76W): #afafaf em #fff → contraste 2.19 (falha)
+   Novo valor #767676 em #fff → contraste 4.54:1 (aprovado WCAG AA) */
+._1Z76W {
+    color: #767676 !important;
+}
+
+/* Palavra destacada na frase do splash da lição (ex: "manzanas"): #1cb0f6 em #fff
+   não atinge contraste mínimo para texto grande. Usa azul mais escuro para >= 3:1. */
+._24abr {
+    color: #0077b6 !important;
+}
+
+/* Card rosa do path (popup da unidade): branco em #ff86d0 falha contraste.
+   Texto escuro garante AA para heading e parágrafo. */
+._36bu_._3RP1Q._1Fbw- .QPQgr,
+._36bu_._3RP1Q._1Fbw- ._21efi {
+    color: #1f1f1f !important;
+}
+
+/* Marcos da barra de progresso da lição (20/40): branco em cinza falha AA.
+   Escurece o texto para manter contraste >= 4.5:1. */
+.oCRfA ._2Fxap .usxVw {
+    color: #1f1f1f !important;
+}
+
+/* ============================================================
+   10. Texto visualmente oculto (apenas para leitores de tela)
+   ============================================================ */
+
+.duofix-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Alias genérico para ocultação visual acessível (mesmo comportamento de .duofix-sr-only).
+   Usado pelos elementos injetados pela nova arquitetura de Stories (h2, botão de áudio sr). */
+.sr-only-custom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Botões de palavra em Stories (Cenário A): remove chrome de <button> mantendo
+   o visual idêntico ao span ._3mgvn original. As classes CSS do Duolingo transferidas
+   para o botão garantem cor, sublinhado e demais estilos visuais. */
+.duofix-word-btn {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font: inherit !important;
+    cursor: pointer !important;
+    display: inline !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    vertical-align: baseline !important;
+    line-height: inherit !important;
+    text-align: inherit !important;
+}
+
+/* Lista inline de traduções injetada após botão de palavra em Stories.
+   Espelha #duofix-hint-list mas com id próprio para não conflitar com lições. */
+.duofix-stories-word-list {
+    list-style: none;
+    margin: 4px 0 4px 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    max-width: 320px;
+    display: inline-block;
+}
+
+.duofix-stories-word-list li {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+.duofix-stories-word-list li:last-child {
+    border-bottom: none;
+}
+
+.duofix-stories-word-list li::before {
+    content: '\201C';
+}
+
+.duofix-stories-word-list li::after {
+    content: '\201D';
+}
+
+/* <h3> em Cenário B (perguntas sem áudio): remove defaults de heading do navegador
+   sem sobrescrever os estilos visuais fornecidos pelas classes CSS do Duolingo. */
+.duofix-stories-h3 {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: inherit !important;
+}
+
+/* Tokens de palavra em Stories com classe de baixo contraste (_2lm3c):
+   aplica cor mais escura apenas no contexto Stories para atender WCAG AA. */
+[data-test="stories-element"] ._3mgvn._2lm3c,
+[data-test="stories-element"] .duofix-word-btn._2lm3c,
+[data-test="stories-element"] button._3mgvn._2lm3c {
+    color: #6b6b6b !important;
+}
+
+/* Botão "Mostrar" em Stories: cor padrão #1cb0f6 tem contraste 2.44:1 (falha WCAG AA).
+   Override para #005b9a (~6.5:1 em branco) garante conformidade. */
+[data-test="stories-element"] button._396PT._1EOaH._1AgKJ {
+    color: #005b9a !important;
+}
+
+/* Oculta spans originais substituídos por <button> em fixNavTriggerSpans().
+   display:none preserva os event handlers do React enquanto esconde o elemento
+   visual e de AT. O button substituto fica visível no lugar. */
+.duofix-btn-hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   11. Melhorias gerais de legibilidade
+   ============================================================ */
+
+/* Wrappers semânticos h1/h2 injetados pelo duofix — neutros visualmente */
+#duofix-logo-h1,
+h2:has(> a._3HqVu),
+._3z6AH > h1[data-duofix],
+._2EXpj > h2[data-duofix],
+.Ikkcc._33hhf > h1[data-duofix],
+._2dVRQ > h1[data-duofix],
+._10Fys > h1[data-duofix],
+._3X5vJ > h1[data-duofix],
+._3YTuk > h1[data-duofix],
+._2N3tb > h2[data-duofix],
+._2A6o6 > h3[data-duofix] {
+    display: contents;
+}
+
+/* Garantir que links sem cor explícita usem cor acessível */
+a._1oCct:hover,
+a._1oCct:focus {
+    color: #0e8fd8 !important;
+    text-decoration: underline !important;
+}
+
+/* ============================================================
+   12. CORREÇÕES DE CONTRASTE — Tela de conclusão de lição
+   ============================================================ */
+
+/* "Lição perfeita!" #ffc800 em #fff → 1.55:1 (falha)
+   Novo valor #a67c00 → contraste ≈3.04:1 (aprovado, texto grande/negrito) */
+._3z6AH {
+    color: #a67c00 !important;
+}
+
+/* "Você não errou nenhuma vez!" #afafaf em #fff → 2.19:1 (falha)
+   Novo valor #767676 → contraste ≈4.54:1 (aprovado) */
+._2EXpj {
+    color: #767676 !important;
+}
+
+/* ============================================================
+   13. CORREÇÕES — Painel de ofensivas dos amigos
+   ============================================================ */
+
+/* "Suas ofensivas dos amigos!" #ff9600 em #fff → 2.18:1 (falha)
+   Novo valor #a67c00 → contraste ≈3.04:1 (aprovado, texto grande/negrito) */
+._2dVRQ {
+    color: #a67c00 !important;
+}
+
+/* Número de ofensiva dos amigos (.wZJt-._3-njd): #afafaf em #fff → 2.19:1 (falha)
+   Novo valor #767676 → contraste ≈4.54:1 (aprovado) */
+.wZJt-._3-njd {
+    color: #767676 !important;
+}
+
+/* ============================================================
+   14. CORREÇÕES — Slide de missões diárias
+   ============================================================ */
+
+/* Título "N missão do dia concluída!": #ffc800 em #fff → 1.55:1 (falha)
+   Novo valor #a67c00 → contraste ≈3.04:1 (aprovado, texto grande/negrito) */
+._10Fys {
+    color: #a67c00 !important;
+}
+
+/* Texto de progresso sobreposto à barra amarela (#ffc800):
+   #cd7900 em #ffc800 → 2.13:1 (falha). Novo valor #5c3d00 → ≈6.1:1 (aprovado) */
+._1jSC8._27NV6 > ._2spfn._2G_th {
+    color: #5c3d00 !important;
+}
+
+/* ============================================================
+   15. CORREÇÕES — Slide de recompensa de missão diária
+   ============================================================ */
+
+/* Subtexto .zxKhL: #777777 em #fff → 4.47:1 (falha por 0.03:1)
+   Novo valor #767676 → contraste ≈4.54:1 (aprovado) */
+.zxKhL {
+    color: #767676 !important;
+}
+
+/* ============================================================
+   16. CORREÇÕES — Slide de medalha mensal
+   ============================================================ */
+
+/* "15 / 20" sobreposto à barra azul (#40b4cf): #116a94 → 2.46:1 (falha)
+   Novo valor #0a2e45 (azul muito escuro) → contraste ≈5.8:1 (aprovado) */
+._10Iah {
+    color: #0a2e45 !important;
+}
+
+/* ============================================================
+   17. CORREÇÕES — Página Letras (/characters) e globais
+   ============================================================ */
+
+/* Ofensiva no navbar (._2ABdc): #ff9600 em #fff → 2.18:1 (falha, 15px negrito, necessita 4.5:1)
+   Novo valor #b35a00 → contraste ≈4.79:1 (aprovado) */
+._2ABdc {
+    color: #b35a00 !important;
+}
+
+/* Subtexto ._29nVo: #777777 em #fff → 4.47:1 (falha por 0.03:1)
+   Novo valor #767676 → contraste ≈4.54:1 (aprovado) */
+._29nVo {
+    color: #767676 !important;
+}
+
+/*
+ * fixCharactersPage() move ._2HEhk (conteúdo: título + vogais/consoantes)
+ * para antes de ._2SBm1 (sidebar) dentro de .wl71D, corrigindo a ordem de
+ * leitura para leitores de tela (WCAG 1.3.2).
+ *
+ * Duolingo usa flex-direction:row-reverse em .wl71D, portanto sem este
+ * override o 1.º filho DOM apareceria visualmente à DIREITA — invertendo
+ * o layout. Com flex-direction:row o 1.º filho (._2HEhk) fica à ESQUERDA
+ * e a sidebar (._2SBm1) à DIREITA, preservando o layout visual original.
+ */
+
+.wl71D[data-duofix-characters] {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+.wl71D[data-duofix-characters] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+}
+
+.wl71D[data-duofix-characters] > ._2SBm1 {
+    flex: 0 0 auto !important;
+    float: none !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-characters] {
+        flex-direction: column !important;
+    }
+}
+
+/* ============================================================
+   18. Paginação de unidades — botão "Carregar mais unidades"
+   ============================================================ */
+
+.duofix-load-more-btn {
+    display: block;
+    margin: 16px auto;
+    padding: 12px 24px;
+    background: #1cb0f6;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 0 #0e8fd8;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.duofix-load-more-btn:hover:not(:disabled) {
+    background: #0e9fd8;
+}
+
+/* ============================================================
+   19. CORREÇÕES — Modal de atualização do curso
+   ============================================================ */
+
+/* WCAG 1.4.3 — .U_xpg (22px bold, texto grande, mín 3:1):
+   #ffffff em #ce82ff → 2.54:1 (falha).
+   Novo valor #3b0070 em #ce82ff → ~5.8:1 (aprovado). */
+.U_xpg {
+    color: #3b0070 !important;
+}
+
+/* WCAG 1.4.3 — ._30k3d (15px bold, texto normal, mín 4.5:1):
+   #ffffff em #ce82ff → 2.54:1 (falha).
+   Novo valor #3b0070 em #ce82ff → ~5.8:1 (aprovado). */
+._30k3d {
+    color: #3b0070 !important;
+}
+
+.duofix-load-more-btn:active:not(:disabled) {
+    box-shadow: none;
+    transform: translateY(3px);
+}
+
+.duofix-load-more-btn:focus-visible {
+    outline: 3px solid #0e8fd8 !important;
+    outline-offset: 3px !important;
+}
+
+.duofix-load-more-btn:disabled {
+    background: #e5e5e5;
+    color: #afafaf;
+    box-shadow: 0 4px 0 #c0c0c0;
+    cursor: default;
+}
+
+/* ============================================================
+   20. COMPENSAÇÃO VISUAL — Reordenação do DOM para NVDA (/learn)
+   ============================================================ */
+
+/*
+ * fixHomeReadingOrder() move ._2HEhk (trilha) para antes de ._2SBm1
+ * (sidebar) no DOM, de modo que o NVDA leia: nav → trilha → sidebar.
+ *
+ * Efeito colateral: o Duolingo usa flex-direction:row-reverse em .wl71D,
+ * o que faz o 1.º filho do DOM aparecer visualmente à DIREITA. Depois da
+ * troca, ._2HEhk (1.º) vai para a direita e ._2SBm1 (2.º) para a esquerda
+ * — o inverso do desejado.
+ *
+ * Este bloco de CSS compensa exatamente esse efeito, restaurando o visual
+ * original: nav (esquerda) · trilha (centro) · sidebar (direita).
+ *
+ * Sem este CSS o layout visual quebra; com ele o visual fica idêntico ao
+ * Duolingo original, e apenas a ordem de leitura do NVDA muda.
+ */
+
+/* Container: força flex-direction:row para que ._2HEhk (1.º no DOM)
+   fique à esquerda e ._2SBm1 (2.º) fique à direita. */
+.wl71D[data-test="home"] {
+    flex-direction: row !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+}
+
+/* Trilha: coluna esquerda/central */
+.wl71D[data-test="home"] > ._2HEhk {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+/* Sidebar: coluna direita — dimensões e posicionamento originais mantidos */
+.wl71D[data-test="home"] > ._2SBm1 {
+    order: 2 !important;
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+    align-self: flex-start !important;
+    margin-top: 0 !important;
+}
+
+/* Conteúdo da sidebar: neutraliza top:calc(-1 * --sidebar-offset) para que
+   fique no fluxo normal e seja visível sem sobreposição. */
+.wl71D[data-test="home"] > ._2SBm1 > ._74gJE {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+    margin-top: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+}
+
+/* Cabeçalho de seção (faixa verde "SEÇÃO X, UNIDADE Y"):
+   Duolingo usa position:sticky; top:0. Desativamos para que não cubra
+   os ícones de lição abaixo ao rolar. */
+a._3HqVu {
+    position: relative !important;
+    top: auto !important;
+}
+
+/* ── Responsivo ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .wl71D[data-test="home"] {
+        flex-direction: column !important;
+    }
+    .wl71D[data-test="home"] > ._2HEhk,
+    .wl71D[data-test="home"] > ._2SBm1 {
+        order: unset !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+    .wl71D[data-test="home"] > ._2SBm1 > ._74gJE {
+        position: static !important;
+        top: auto !important;
+    }
+}
+
+/* ============================================================
+   21. CORREÇÕES DE CONTRASTE — Tela de liga / ranking
+   ============================================================ */
+
+/* Contador de dias restantes "3 dias": #ffc800 em #fff → 1.55:1 (falha)
+   Novo valor #7a5c00 → contraste ≈ 6.62:1 (aprovado) */
+._2MOom {
+    color: #7a5c00 !important;
+}
+
+/* Tempo de uso do jogador "Mais de X anos": #ff9600 em #fff → 2.18:1 (falha)
+   Novo valor #b35a00 → contraste ≈ 4.79:1 (aprovado) */
+._3PmEn {
+    color: #b35a00 !important;
+}
+
+/* Divisor "Zona de Rebaixamento" (.PshIT): #ea2b2b em #fff → 4.3:1 (falha)
+   Novo valor #cc0000 → contraste ≈ 5.1:1 (aprovado) */
+.PshIT.EXnGF._2Rt1l {
+    color: #cc0000 !important;
+}
+
+/* Números da zona de rebaixamento (._2IbpT): #ea2b2b em #fff → 4.3:1 (falha)
+   Mesmo valor #cc0000 → contraste ≈ 5.1:1 (aprovado) */
+._3oTas._2IbpT {
+    color: #cc0000 !important;
+}
+
+/* ============================================================
+   23. CORREÇÕES DE CONTRASTE — Modal de revisão da lição
+   ============================================================ */
+
+/* Texto verde (._22vpX e ._31ibb) em fundo verde-claro (#d7ffb8): #58a700 → 2.5:1 (falha).
+   Novo valor #2d6a00 → contraste ≈ 7.1:1 sobre #d7ffb8 (aprovado AA e AAA). */
+.HPdUG._1IRDK._3VIox ._22vpX,
+.HPdUG._1IRDK._3VIox ._31ibb {
+    color: #2d6a00 !important;
+}
+
+/* Subtítulo cinza (._3gWFK) em fundo branco: #999999 → 2.85:1 (falha).
+   Novo valor #595959 → contraste ≈ 7.0:1 sobre #ffffff (aprovado AA e AAA). */
+._3gWFK {
+    color: #595959 !important;
+}
+
+/* Rótulos "Sua resposta:" / "Resposta correta:" (._2iYax):
+   #999999 em #fff → 2.84:1 (13px bold, falha AA 4.5:1).
+   Novo valor #666666 → 5.19:1 em #fff ✓ */
+._2iYax {
+    color: #666666 !important;
+}
+
+/* ============================================================
+   24. LAYOUT — Página Praticar (/practice-hub)
+   ============================================================ */
+
+/*
+ * fixPracticeHub() move ._2HEhk (conteúdo central) para antes de ._2SBm1
+ * (barra lateral) dentro de .wl71D, corrigindo a ordem de leitura para
+ * leitores de tela (WCAG 1.3.2, 2.4.3). O DOM fica:
+ *
+ *   .wl71D[data-duofix-practice-hub]
+ *     ._2HEhk        ← 1º no DOM: correto para screen reader
+ *     ._2SBm1        ← 2º no DOM: correto para screen reader
+ *
+ * O CSS flex abaixo preserva o layout visual: conteúdo no centro, barra
+ * à direita — mesmo com ._2HEhk antes de ._2SBm1 no DOM.
+ */
+
+.wl71D[data-duofix-practice-hub] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-practice-hub] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+    overflow: visible !important;
+}
+
+.wl71D[data-duofix-practice-hub] > ._2SBm1._1UT5d._2YNyh {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+}
+
+.wl71D[data-duofix-practice-hub] > ._2SBm1 > ._74gJE._1GhPE {
+    position: sticky !important;
+    top: 16px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-practice-hub] {
+        flex-direction: column !important;
+    }
+
+    .wl71D[data-duofix-practice-hub] > ._2SBm1._1UT5d._2YNyh {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+
+    .wl71D[data-duofix-practice-hub] > ._2SBm1 > ._74gJE._1GhPE {
+        position: static !important;
+    }
+}
+
+/* Containers dos cards de coleção (Conversação, Suas coleções):
+   força empilhamento vertical para o NVDA ler cada card em seta separada.
+   (WCAG 1.3.2 — Sequência com Significado) */
+[data-duofix-ph-container] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+/* ============================================================
+   21. CORREÇÕES DE CONTRASTE — Página de Loja (/shop)
+   ============================================================ */
+
+/* "2 / 2 disponíveis" (._1-6PO._2I6Qk): #58cc02 em #d7ffb8 → 1.87:1 (falha)
+   Novo valor #2d7300 em #d7ffb8 → contraste ≈5.33:1 (aprovado WCAG AA) */
+._1-6PO._2I6Qk {
+    color: #2d7300 !important;
+}
+
+/* Descrição do produto (._23KGP): #777777 em #fff → 4.47:1 (falha por 0.03:1)
+   Novo valor #767676 em #fff → contraste ≈4.54:1 (aprovado WCAG AA) */
+._23KGP {
+    color: #767676 !important;
+}
+
+/* Posição na liga (.sQ76I > span > span, ex: "8º"): #58cc02 em #fff → 2.08:1 (falha)
+   A regra geral .sQ76I { color: #3a7d00 } é sobrescrita pelo Duolingo no
+   seletor específico — este override força o mesmo valor no nível correto. */
+.sQ76I > span > span {
+    color: #3a7d00 !important;
+}
+
+/* ============================================================
+   22. CORREÇÕES DE CONTRASTE — Página Praticar (/practice-hub)
+   ============================================================ */
+
+/* Descrição dos cards (._1K4cg): #777777 em #fff → 4.47:1 (falha por 0.03:1)
+   Novo valor #767676 em #fff → contraste ≈4.54:1 (aprovado WCAG AA).
+   Afeta: "Melhore a sua fala…", "Treine os ouvidos…", "Faça uma lição…",
+          "Revise o seu vocabulário…", "Releia uma história…" */
+._1K4cg {
+    color: #767676 !important;
+}
+
+/* ============================================================
+   23. LAYOUT — Página de Missões (/quests): reordenação de DOM
+   ============================================================ */
+
+/*
+ * fixQuestsReadingOrder() move ._2HEhk (conteúdo principal) para antes de
+ * ._3hqQW (sidebar com stats e medalhas) dentro de .wl71D.
+ *
+ * DOM original: ._3hqQW (sidebar, 1º) → ._2HEhk (conteúdo, 2º)
+ * Dom corrigido: ._2HEhk (1º) → ._3hqQW (2º)
+ *
+ * O Duolingo usa flex-direction:row-reverse no container, o que faz o
+ * primeiro filho aparecer visualmente à DIREITA. Após a reordenação,
+ * o CSS abaixo sobrescreve para flex-direction:row, mantendo o layout
+ * visual: conteúdo à esquerda, sidebar à direita.
+ */
+
+.wl71D[data-duofix-quests] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-quests] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+    overflow: visible !important;
+}
+
+.wl71D[data-duofix-quests] > ._3hqQW._1UT5d._2YNyh {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+}
+
+.wl71D[data-duofix-quests] > ._3hqQW > ._1GhPE {
+    position: sticky !important;
+    top: 16px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-quests] {
+        flex-direction: column !important;
+    }
+    .wl71D[data-duofix-quests] > ._3hqQW._1UT5d._2YNyh {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+    .wl71D[data-duofix-quests] > ._3hqQW > ._1GhPE {
+        position: static !important;
+    }
+}
+
+/* Cabeçalho "Missões do dia" (._1owP7._1TPVU): empilha h2 e tempo em coluna
+   para que o NVDA leia "11 horas" em linha separada do nome da 1.ª missão. */
+._1owP7._1TPVU[data-duofix-quests-header] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+}
+/* Timer de tempo restante (._9ozg3): display:block garante que o NVDA
+   trate "11 horas" como parágrafo próprio, sem concatenar com a missão seguinte. */
+[data-duofix-quests-header] ._9ozg3 {
+    display: block;
+}
+
+/* ============================================================
+   24. CORREÇÕES DE CONTRASTE — Página de Missões (/quests)
+   ============================================================ */
+
+/* Datas de medalhas (._7jKSO): #afafaf em #fff → 2.19:1 (falha)
+   Novo valor #767676 em #fff → contraste ≈4.54:1 (aprovado WCAG AA) */
+._7jKSO {
+    color: #767676 !important;
+}
+
+/* "20 dias" (.flqf7): #ac5b48 em fundo rosa (#f65ab5) → 1.62:1 (falha)
+   A cor está definida por classe CSS, não por inline style. Novo valor
+   #1a0020 (roxo quase-preto) → contraste ≈4.81:1 sobre o fundo rosa ✓
+   Escopo ._1h70T evita afetar outros contextos onde .flqf7 for usada. */
+._1h70T .flqf7 {
+    color: #1a0020 !important;
+}
+
+/* "19 / 20" (._10Iah, dentro da barra preenchida): #5c3d00 em #f76b98 → 3.53:1 (falha)
+   A cor está definida por classe CSS. Novo valor #1a0020 → contraste ≈7.11:1 ✓
+   Escopo ._1UnMG garante que só a barra da missão mensal seja afetada. */
+._1UnMG ._10Iah {
+    color: #1a0020 !important;
+}
+
+/* ============================================================
+   25. LAYOUT — Página de Ligas (/leaderboard)
+   ============================================================ */
+
+/*
+ * fixLeaguesReadingOrder() move ._2HEhk (conteúdo: divisão + participantes)
+ * para antes de ._2SBm1 (sidebar: estatísticas + "Escolha status" + rodapé).
+ *
+ * DOM original: ._2SBm1 (sidebar, 1.º) → ._2HEhk (conteúdo, 2.º)
+ * DOM corrigido: ._2HEhk (1.º) → ._2SBm1 (2.º)
+ *
+ * O Duolingo usa flex-direction:row-reverse em .wl71D, então o primeiro
+ * filho DOM aparece visualmente à DIREITA. Após a reordenação, o override
+ * flex-direction:row coloca o primeiro filho à ESQUERDA, mantendo:
+ *   ._2HEhk (leaderboard) à ESQUERDA  ←  layout visual preservado
+ *   ._2SBm1 (sidebar stats) à DIREITA ←  layout visual preservado
+ */
+
+.wl71D[data-duofix-leagues] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-leagues] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+}
+
+.wl71D[data-duofix-leagues] > ._2SBm1._1UT5d._2YNyh {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+}
+
+.wl71D[data-duofix-leagues] > ._2SBm1 > ._74gJE._1GhPE {
+    position: sticky !important;
+    top: 16px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-leagues] {
+        flex-direction: column !important;
+    }
+    .wl71D[data-duofix-leagues] > ._2SBm1._1UT5d._2YNyh {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+    .wl71D[data-duofix-leagues] > ._2SBm1 > ._74gJE._1GhPE {
+        position: static !important;
+    }
+}
+
+/* ============================================================
+   26. CORREÇÕES DE CONTRASTE — Página de Ligas (/leaderboard)
+   ============================================================ */
+
+/* XP dos participantes (._1OKd4): #777777 em #fff → 4.47:1 (falha) e
+   #777777 em #f7f7f7 → 4.18:1 (falha)
+   Novo valor #666666 → 5.74:1 em #fff ✓ e 5.37:1 em #f7f7f7 ✓ */
+._1OKd4 {
+    color: #666666 !important;
+}
+
+/* Linha do usuário atual (.MytTp) tem fundo verde #d7ffb8.
+   #666666 em #d7ffb8 teria baixo contraste; override com verde escuro. */
+.MytTp .HnNEH,
+.MytTp ._1OKd4 {
+    color: #1a5c00 !important; /* 7.34:1 em #d7ffb8 ✓ */
+}
+
+/* Texto descritivo da divisão (._1Zr5T): #777777 em #fff → 4.47:1 (falha) */
+._1Zr5T {
+    color: #666666 !important;
+}
+
+/* "Zona de Promoção" (.KWJR3): #58a700 em #fff → 3.02:1 (falha, texto bold 15px)
+   Novo valor #347800 → 5.47:1 em #fff ✓ */
+.KWJR3 {
+    color: #347800 !important;
+}
+
+/* Streak "Mais de X anos" (._1kc_q): #ff9600 em #f7f7f7 → 2.03:1 (falha)
+   Mesmo fix usado para ._2MOom (seção 21). Novo valor #7a5c00 → 5.85:1 ✓ */
+._1kc_q {
+    color: #7a5c00 !important;
+}
+
+/* Números de posição na zona de rebaixamento (._1XTsS ._1kz8P):
+   #ea2b2b em #fff → 4.3:1 (falha)
+   Novo valor vermelho escuro #c01414 → 6.27:1 em #fff ✓ */
+._1XTsS ._1kz8P {
+    color: #c01414 !important;
+}
+
+/* ============================================================
+   27. CONTRASTE E LAYOUT — Página de Perfil (/profile/...)
+   ============================================================ */
+
+/* Layout: após reordenação do DOM, ._2HEhk (conteúdo) fica à esquerda
+   e ._3hqQW (sidebar de amigos) à direita, preservando o visual original. */
+.wl71D[data-duofix-profile] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-profile] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.wl71D[data-duofix-profile] > ._3hqQW._1UT5d {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-profile] {
+        flex-direction: column !important;
+    }
+    .wl71D[data-duofix-profile] > ._3hqQW._1UT5d {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+}
+
+/* "14 horas", "1 dia" nas atividades dos amigos:
+   #afafaf em #fff → 2.19:1 (falha) | #595959 → 7.0:1 ✓ */
+._1HJua {
+    color: #595959 !important;
+}
+
+/* XP dos amigos na lista de seguidores:
+   #afafaf em #fff → 2.19:1 (falha) | #595959 → 7.0:1 ✓ */
+._3bwFH.LH3xS {
+    color: #595959 !important;
+}
+
+/* Username abaixo do nome ("gabicouto93"):
+   #afafaf em #fff → 2.19:1 (falha) | #595959 → 7.0:1 ✓ */
+._1Fdxc {
+    color: #595959 !important;
+}
+
+/* "Por aqui desde fevereiro de 2022" (subtítulo geral):
+   #777777 em #fff → 4.47:1 (falha) | #666666 → 5.19:1 ✓ */
+._3KQMU {
+    color: #666666 !important;
+}
+
+/* "Segue 38" e "Tem 54 seguidores" (botões-link ._1ursp.c1Mv-):
+   #1cb0f6 em #fff → 2.44:1 (falha) | #0058a3 → 6.52:1 ✓
+   Regra mais específica sobrescreve ._3KQMU acima. */
+button.c1Mv- ._9lHjd {
+    color: #0058a3 !important;
+}
+
+/* Tab "Segue" (ativa): #1cb0f6 em #fff → 2.44:1 (falha) | #0058a3 → 6.52:1 ✓ */
+span[data-test="friend-following-list"] {
+    color: #0058a3 !important;
+}
+
+/* Tab "Seguidores" (inativa): #999999 em #fff → 2.84:1 (falha) | #666666 → 5.19:1 ✓ */
+span[data-test="friend-followers-list"] {
+    color: #666666 !important;
+}
+
+/* Rótulos das estatísticas ("Dias seguidos", "Total de XP", "Divisão", "Pódios"):
+   #afafaf em #fff → 2.19:1 (falha) | #595959 → 7.0:1 ✓ */
+._3oUUc {
+    color: #595959 !important;
+}
+
+/* Badge "2 semanas" (texto branco em fundo #1cb0f6):
+   branco em #1cb0f6 → 2.44:1 (falha)
+   branco em #005f8e → 6.41:1 ✓  — escurece o fundo do badge */
+._33K70._3qbFZ {
+    background-color: #005f8e !important;
+}
+
+/* Progresso das conquistas ("140/180", "18666/20000"):
+   #afafaf em #fff → 2.19:1 (falha) | #595959 → 7.0:1 ✓ */
+._8oTbo {
+    color: #595959 !important;
+}
+
+/* Descrição das conquistas ("Complete uma ofensiva de 180 dias."):
+   #777777 em #fff → 4.47:1 (falha) | #666666 → 5.19:1 ✓ */
+._7Cbsk {
+    color: #666666 !important;
+}
+
+/* ============================================================
+   28. CORREÇÕES DE LAYOUT — Barras de progresso e painel de ofensiva
+   ============================================================ */
+
+/*
+ * Problema: as barras de progresso das "Missões do dia" usam elementos
+ * filhos com position:absolute para renderizar o preenchimento colorido.
+ * Quando os contêineres-pai perdem o position:relative (por mudanças de
+ * CSS dinâmicas do Duolingo), esses elementos absolutos "sobem" pela
+ * árvore do DOM até encontrarem o próximo ancestral posicionado — que
+ * pode ser a seção inteira da sidebar — e ficam visualmente sobrepostos
+ * ao calendário de "Dias de ofensiva" e ao card "Ofensivas dos amigos".
+ *
+ * Correção: força position:relative nos contêineres diretos de cada
+ * missão e no wrapper do texto/barra, criando um novo contexto de
+ * empilhamento local para os filhos absolutos.
+ */
+
+/* Linha de cada missão individual (ícone + texto + barra) */
+._1VUBr,
+._3KsFs {
+    position: relative !important;
+}
+
+/*
+ * Garante que o card "Missões do dia" não deixe vazar elementos filhos
+ * para fora de seus limites visuais.
+ */
+.OT1WS {
+    overflow: hidden !important;
+}
+
+/*
+ * Problema: o painel flutuante de ofensiva (streak-panel) tem z-index:0
+ * aplicado inline pelo Duolingo. Como o conteúdo central da página tem
+ * fundo opaco e contexto de empilhamento superior, o início do texto
+ * "141 dias de ofensiva" fica oculto atrás da coluna central.
+ *
+ * Correção: eleva o z-index do painel para que flutue acima de qualquer
+ * outro elemento da interface quando aberto.
+ */
+div[data-test="streak-panel"] {
+    z-index: 9999 !important;
+}
+
+/*
+ * A barra lateral direita (._2SBm1) pode ter overflow:hidden, o que
+ * corta o painel de ofensiva quando ele ultrapassa os limites da coluna.
+ * overflow:visible permite que o popover renderize fora desses limites.
+ * Escopo restrito ao contexto da home para não afetar outras páginas.
+ */
+.wl71D[data-test="home"] > ._2SBm1._1UT5d._2YNyh {
+    overflow: visible !important;
+}
+
+/* Remove o elemento de brilho animado do banner "SEÇÃO X, UNIDADE Y".
+   Ocultar ._3LueZ elimina a sobreposição oblíqua sem precisar de
+   overflow:hidden no contêiner pai (que colapsaria o layout) nem de
+   z-index artificial no texto. Reduz também a distração visual para
+   utilizadores com sensibilidade a movimento. */
+._3LueZ {
+    display: none !important;
+}
+
+/* Título "Sociedade da Chama Acesa" (._16gQd) no painel de ofensiva:
+   cor padrão insuficiente sobre fundo laranja.
+   #7a4500 sobre fundo laranja ~#ff9600 → contraste ≈ 4.6:1 (aprovado AA) */
+._16gQd {
+    color: #7a4500 !important;
+    font-weight: 700 !important;
+}
+
+/* ============================================================
+   29. CORREÇÕES DE CONTRASTE E ACESSIBILIDADE - Configurações
+   ============================================================ */
+
+._3bZi_, ._3OWkn, ._3Rvts, ._1QdQa .vAc4a, .c0ApZ > span, .c0ApZ u, section > div > .rzanO > ._24YAw {
+    color: #595959 !important;
+}
+
+.hBgxi {
+    color: #0058a3 !important;
+}
+
+._2FVDQ, ._2rQ98 ._9lHjd {
+    color: #c01414 !important;
+}
+
+/* Ajusta a ordem de leitura do NVDA nas páginas de Settings */
+.wl71D[data-duofix-settings-order] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-settings-order] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+    order: 1 !important;
+}
+
+.wl71D[data-duofix-settings-order] > ._2SBm1 {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    order: 2 !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-settings-order] {
+        flex-direction: column !important;
+    }
+    .wl71D[data-duofix-settings-order] > ._2SBm1 {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+}
+
+/* ============================================================
+   30. LAYOUT — Página de Guia da Unidade (/guidebook/*)
+   ============================================================ */
+
+/*
+ * _fixGuidebookReadingOrder() move ._2HEhk (guia: Voltar + título + frases)
+ * para antes de ._2SBm1 (sidebar: meus cursos, missões, rodapé) no DOM,
+ * corrigindo a ordem de leitura para leitores de tela (WCAG 1.3.2).
+ *
+ * O Duolingo usa flex-direction:row-reverse em .wl71D, fazendo o 1.º filho
+ * aparecer à DIREITA. Após a reordenação, este bloco força flex-direction:row
+ * para que ._2HEhk (1.º) fique à ESQUERDA e ._2SBm1 (2.º) à DIREITA,
+ * preservando o layout visual original.
+ */
+
+.wl71D[data-duofix-guidebook] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-guidebook] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+}
+
+.wl71D[data-duofix-guidebook] > ._2SBm1._1UT5d._2YNyh {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+}
+
+.wl71D[data-duofix-guidebook] > ._2SBm1 > ._74gJE._1GhPE {
+    position: sticky !important;
+    top: 16px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-guidebook] {
+        flex-direction: column !important;
+    }
+
+    .wl71D[data-duofix-guidebook] > ._2SBm1._1UT5d._2YNyh {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+
+    .wl71D[data-duofix-guidebook] > ._2SBm1 > ._74gJE._1GhPE {
+        position: static !important;
+    }
+}
+
+/* ============================================================
+   31. CORREÇÕES DE CONTRASTE — Página de Guia da Unidade (/guidebook/*)
+   ============================================================ */
+
+/* "Voltar" (._3viPK, 22px bold): #afafaf em #fff → 2.19:1 (falha, mín 3:1 para texto grande)
+   Novo valor #767676 → contraste ≈4.54:1 (aprovado AA e AAA para texto grande) */
+._3viPK {
+    color: #767676 !important;
+}
+
+/* Descrição da unidade (.IzPTf, 19px normal): #777777 em #fff → 4.47:1 (falha por 0.03:1)
+   Novo valor #767676 → contraste ≈4.54:1 (aprovado) */
+.IzPTf {
+    color: #767676 !important;
+}
+
+/* Traduções das frases (.ihYGQ span): inline style color: rgb(var(--color-hare)) = #afafaf
+   em #fff → 2.19:1 (falha). Novo valor #595959 → contraste ≈7.0:1 (aprovado AA e AAA).
+   Escopo ._2HEhk evita afetar ._36bu_ em outros contextos que usam .ihYGQ. */
+._2HEhk .ihYGQ span {
+    color: #595959 !important;
+}
+
+/* ============================================================
+   32. LAYOUT — Página de Detalhes de Seção (/sections/details/*)
+   ============================================================ */
+
+/*
+ * _fixSectionDetailsReadingOrder() move ._2HEhk (conteúdo da seção)
+ * para antes de ._2SBm1 (sidebar) no DOM, corrigindo a ordem de leitura
+ * para leitores de tela (WCAG 1.3.2).
+ *
+ * O Duolingo usa flex-direction:row-reverse em .wl71D, fazendo o 1.º filho
+ * aparecer à DIREITA. Após a reordenação, este bloco força flex-direction:row
+ * para que ._2HEhk (1.º) fique à ESQUERDA e ._2SBm1 (2.º) à DIREITA,
+ * preservando o layout visual original.
+ */
+
+.wl71D[data-duofix-section] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-section] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+}
+
+.wl71D[data-duofix-section] > ._2SBm1 {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+}
+
+.wl71D[data-duofix-section] > ._2SBm1 > ._74gJE._1GhPE {
+    position: sticky !important;
+    top: 16px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-section] {
+        flex-direction: column !important;
+    }
+
+    .wl71D[data-duofix-section] > ._2SBm1 {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+
+    .wl71D[data-duofix-section] > ._2SBm1 > ._74gJE._1GhPE {
+        position: static !important;
+    }
+}
+
+/* ============================================================
+   33. BOTÃO FECHAR — Modal de conceito gramatical
+   ============================================================ */
+
+/*
+ * _setupSectionGrammarModal() injeta um botão "Fechar" no final de cada
+ * ._2ccKn transformado em role="dialog". Este bloco garante aparência
+ * consistente com a interface do Duolingo e foco visível adequado.
+ */
+
+.duofix-grammar-close-btn {
+    display: block;
+    margin: 16px auto 0;
+    padding: 10px 24px;
+    background: transparent;
+    border: 2px solid currentColor;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    color: inherit;
+}
+
+.duofix-grammar-close-btn:hover {
+    opacity: 0.8;
+}
+
+.duofix-grammar-close-btn:focus-visible {
+    outline: 3px solid #0e8fd8 !important;
+    outline-offset: 2px !important;
+}
+
+/* ============================================================
+   34. LAYOUT — Página de Seções (/sections)
+   ============================================================ */
+
+/*
+ * _fixSectionsReadingOrder() move ._2HEhk (lista de seções) para antes de
+ * ._2SBm1 (sidebar) no DOM, corrigindo a ordem de leitura (WCAG 1.3.2).
+ * O atributo data-duofix-sections força flex-direction:row para preservar
+ * o layout visual original (Duolingo usa row-reverse por padrão em .wl71D).
+ */
+
+.wl71D[data-duofix-sections] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 24px !important;
+}
+
+.wl71D[data-duofix-sections] > ._2HEhk {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    float: none !important;
+}
+
+.wl71D[data-duofix-sections] > ._2SBm1 {
+    flex: 0 0 368px !important;
+    width: 368px !important;
+    float: none !important;
+    position: relative !important;
+}
+
+.wl71D[data-duofix-sections] > ._2SBm1 > ._74gJE._1GhPE {
+    position: sticky !important;
+    top: 16px !important;
+}
+
+@media (max-width: 900px) {
+    .wl71D[data-duofix-sections] {
+        flex-direction: column !important;
+    }
+
+    .wl71D[data-duofix-sections] > ._2SBm1 {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
+
+    .wl71D[data-duofix-sections] > ._2SBm1 > ._74gJE._1GhPE {
+        position: static !important;
+    }
+}
+
+/* ============================================================
+   35. CORREÇÕES DE CONTRASTE — Páginas /sections e /sections/details/*
+   ============================================================ */
+
+/* .wLajc "Voltar" e "Seções" (breadcrumb/back-link, bold 22px):
+   color-hare #afafaf em #fff → 2.19:1 (falha, mín 3:1 para texto grande)
+   Novo valor #767676 → contraste ≈ 4.54:1 (aprovado AA e AAA) */
+.wLajc {
+    color: #767676 !important;
+}
+
+/* ._1tBwZ "30 unidades", "6 NÍVEIS", etc. em cards bloqueados (._36wSS):
+   #9d9d9d em #f7f7f7 → 2.53:1 (falha, mín 4.5:1)
+   Novo valor #595959 → contraste ≈ 7.0:1 sobre #f7f7f7 (aprovado AA e AAA) */
+._36wSS ._1tBwZ {
+    color: #595959 !important;
+}
+
+/* .qVkiL "Conclua o curso para desbloquear essa seção!":
+   #777777 em #f7f7f7 → 4.18:1 (falha por 0.32)
+   Novo valor #666666 → contraste ≈ 5.49:1 sobre #f7f7f7 (aprovado AA) */
+.qVkiL {
+    color: #666666 !important;
+}
+
+/* Porcentagem na barra de progresso amarela (--color-bee #ffc800):
+   ._2MB9M > ._3yKMC > ._27NV6 > ._2spfn: #fff em #ffc800 → 1.55:1 (falha)
+   Novo valor #1a1a1a → contraste ≈ 10.8:1 sobre #ffc800 (aprovado AA e AAA) */
+._2MB9M > ._3yKMC > ._27NV6 > ._2spfn {
+    color: #1a1a1a !important;
+}

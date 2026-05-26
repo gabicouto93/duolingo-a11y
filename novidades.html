@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duolingo A11y — Novidades</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --surface: #16213e;
+            --accent: #0e8fd8;
+            --text: #e0e0e0;
+            --muted: #a0a0a0;
+            --border: #2a2a4a;
+            --success: #58cc02;
+            --warning: #ffc800;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            padding: 32px 16px;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--success);
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* ── Blocos de seção ─────────────────────────────── */
+
+        .version-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .version-block > h2 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        /* Cabeçalhos de categoria dentro do bloco de melhorias */
+        .version-block h3.category {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 28px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .version-block h3.category:first-of-type {
+            margin-top: 0;
+        }
+
+        /* ── Lista de mudanças ───────────────────────────── */
+
+        .change-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .change-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        /* ── Tags (FIX / NOVO / CONTRASTE) ──────────────── */
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tag-fix {
+            background: #0e8fd8;
+            color: #fff;
+        }
+
+        .tag-new {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .tag-contrast {
+            background: #f5a623;
+            color: #000;
+        }
+
+        /* ── Texto do "Sobre" ────────────────────────────── */
+
+        .about-text {
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* ── Bloco de problema conhecido ─────────────────── */
+
+        .issue-block {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .issue-block:first-of-type {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .issue-title {
+            font-size: 1rem;
+            color: var(--warning);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .issue-block p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .issue-block ul,
+        .issue-block ol {
+            margin: 6px 0 6px 20px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .issue-block li {
+            margin-bottom: 2px;
+        }
+
+        /* ── Lista "Em desenvolvimento" ──────────────────── */
+
+        .dev-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dev-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            color: var(--text);
+        }
+
+        .dev-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ── Inline code & kbd ───────────────────────────── */
+
+        code {
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+            padding: 1px 5px;
+            font-family: 'Consolas', 'Menlo', monospace;
+            font-size: 0.85em;
+            color: #c9d1d9;
+        }
+
+        kbd {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'Consolas', 'Menlo', monospace;
+            font-size: 0.82em;
+            color: #e0e0e0;
+        }
+
+        /* ── Rodapé ──────────────────────────────────────── */
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                </svg>
+                <h1>Duolingo A11y</h1>
+            </div>
+            <p class="subtitle">Extensão de acessibilidade para Duolingo &mdash; compatível com leitores de tela</p>
+        </header>
+
+        <!-- ── Sobre ──────────────────────────────────────────── -->
+        <div class="version-block">
+            <h2>Sobre esta extensão</h2>
+            <p class="about-text">
+                Esta extensão adiciona melhorias de acessibilidade ao Duolingo com foco em compatibilidade
+                com leitores de tela, navegação por teclado, gerenciamento de foco e melhorias na
+                experiência de uso para pessoas com deficiência visual.
+            </p>
+        </div>
+
+        <!-- ── Versão 1.0 ───────────────────────────────────────── -->
+        <div class="version-block">
+            <h2>Versão 1.0</h2>
+            <p class="version-date">Lançamento inicial</p>
+            <ul class="change-list" aria-label="Mudanças na versão 1.0">
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Extensão criada com foco em compatibilidade com leitores de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Link "Pular para o conteúdo principal" (skip navigation), regiões ativas (<code>aria-live</code>), correção de idioma (<code>lang="pt-BR"</code>) e viewport acessível</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>MutationObserver para SPA — correções reaplicadas automaticamente a cada mudança de tela, sem precisar recarregar a página</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Atalho <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para avançar na lição sem usar o mouse</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ── Melhorias implementadas ────────────────────────── -->
+        <div class="version-block">
+            <h2>Melhorias implementadas</h2>
+
+            <h3 class="category">Global — todas as páginas</h3>
+            <ul class="change-list" aria-label="Melhorias globais">
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Idioma da página corrigido de <code>lang="pt"</code> para <code>lang="pt-BR"</code>, garantindo a voz de síntese correta nos leitores de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Link "Pular para o conteúdo principal" adicionado ao topo da página — visível apenas ao receber foco, permite navegar direto ao conteúdo sem passar pela barra lateral</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Regiões ativas (<code>aria-live</code>) para anúncio automático de mudanças de conteúdo sem necessidade de mover o foco</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Viewport acessível — zoom por gestos e teclado habilitado (remove a restrição <code>user-scalable=no</code>)</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Imagens decorativas recebem <code>alt=""</code> e <code>aria-hidden="true"</code></span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Botões sem texto visível recebem rótulos acessíveis descritivos (<code>aria-label</code>)</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Textos da interface em inglês traduzidos para português (ex.: "goal", "Use Item", "streaks")</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Barras de progresso com nome da missão, valor atual e valor máximo acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Landmarks ARIA (<code>main</code>, <code>nav</code>) adicionados em todas as páginas para navegação por regiões</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Hierarquia de títulos (h1 → h2 → h3) corrigida em todas as páginas</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Controles aninhados incorretamente — <code>role</code> e <code>tabindex</code> removidos do wrapper para evitar dupla interação</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Diálogos e modais com foco gerenciado, <code>aria-modal="true"</code> e rótulo acessível correto</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Botões de áudio recebem <code>aria-label="Reproduzir áudio"</code> e estado correto</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Barra de navegação lateral com estrutura semântica e rótulos corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Elementos puramente visuais (separadores, ícones decorativos) ocultos do leitor de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-contrast">CONTRASTE</span>
+                    <span>13 correções de contraste: navegação ativa e inativa, ofensiva, lingots, links "Ver todas", posição na liga, missões, rodapé, unidades, botão Começar, "A seguir", seção e "Palavra nova"</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Lição — exercícios e desafios</h3>
+            <ul class="change-list" aria-label="Melhorias em lições">
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Atalho <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para avançar/verificar na lição sem precisar navegar até o botão com Tab</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Contador de vidas anunciado corretamente, incluindo modo de vidas ilimitadas para assinantes Super</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal "Continue a aprender agora!" com título semântico, foco gerenciado e saldo de cristais lido na ordem correta</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Banco de palavras (word bank): opções com rótulos acessíveis e área de palavras selecionadas com botões "Remover" identificados</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de completar por toque (tapComplete e variantes): opções corretamente rotuladas</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de ordenar palavras: sequência lida na ordem correta pelo leitor de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de preencher lacunas: contexto da frase acessível ao leitor de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de fala (microfone): instruções e estado do reconhecimento de voz acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de ouvir e falar: conteúdo oculto expandido automaticamente para o leitor de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de ouvir e combinar: opções de correspondência com rótulos acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Desafio de correspondência (match): pares de cartas corretamente identificados</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Balão de fala do personagem lido como conteúdo de diálogo durante conversações</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Dicas de tradução (<em>hint tokens</em>) recebem <code>role="button"</code> e rótulo acessível correto</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Feedback de resposta (correto/incorreto) anunciado automaticamente via live region sem precisar mover o foco</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Botão Verificar/Continuar observado: estado desabilitado/habilitado anunciado ao leitor</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Página inicial (Home)</h3>
+            <ul class="change-list" aria-label="Melhorias na página inicial">
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Logo "Duolingo" promovido a <code>&lt;h1&gt;</code> semântico</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Hierarquia da trilha corrigida: seção (h2) → unidade (h3) → popup de expansão (h4)</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Botões da trilha com rótulos descritivos contendo tipo de atividade, número, progresso e estado (concluída, bloqueada)</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Lições concluídas identificadas com descrição "Lição X concluída"</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Popup de expansão de unidade convertido em acordion acessível com <code>aria-expanded</code> e <code>aria-controls</code></span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Ordem de leitura reajustada: trilha de lições lida antes da coluna lateral pelo leitor de tela em modo de navegação</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Tela "Praticar" com estrutura e rótulos acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Letra inicial decorativa do avatar oculta do leitor de tela</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Ofensiva (streak)</h3>
+            <ul class="change-list" aria-label="Melhorias em ofensiva">
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Contador de dias animado por CSS lido corretamente pelo leitor de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Menu de ofensiva na barra de navegação convertido em acordion acessível: botão com <code>aria-expanded</code>, barra semanal lida como lista com estado de cada dia, botões internos com rótulos em português</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Painel lateral de ofensiva com informações de dias, recompensas e estado corretamente estruturados</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de ofensiva com foco gerenciado e conteúdo acessível</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal "Comece uma nova ofensiva dos amigos!" com foco gerenciado e rótulos corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Painel de seleção de nova meta de ofensiva: título promovido a h1; opções de rádio lidas como par coeso ("175 dias de ofensiva, Ganhe 125 cristais") em vez de duas linhas separadas</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Slide de ofensiva na conclusão de sessão com estrutura semântica e informações acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Slide de ofensivas dos amigos com contadores animados lidos corretamente</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Slides de conclusão de sessão</h3>
+            <ul class="change-list" aria-label="Melhorias nos slides de conclusão">
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Sessão completa: XP e resumo lidos corretamente</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Resultado de teste de unidade: pontuação e feedback acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Liga: promoção, rebaixamento e manutenção com estrutura semântica</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Missão diária e slide de recompensa de missão com progresso e prêmio acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Poção de XP: benefício e duração anunciados ao leitor de tela</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Distintivo mensal: pré-conclusão e conclusão com metas e recompensas acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Conquista lendária: slide com estrutura semântica e rótulos corretos</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Histórias interativas (Stories)</h3>
+            <ul class="change-list" aria-label="Melhorias em histórias">
+                <li>
+                    <span class="tag tag-new">NOVO</span>
+                    <span>Navegação por cena ativa: apenas a cena atual é exposta ao leitor de tela — cenas anteriores são ocultadas para evitar leitura repetida</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Sincronização contínua com MutationObserver e heartbeat para manter as correções enquanto o React atualiza o DOM</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Páginas específicas</h3>
+            <ul class="change-list" aria-label="Melhorias em páginas específicas">
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Ligas/Ranking: ordem de leitura corrigida e contraste ajustado</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Loja (<code>/shop</code>): estrutura semântica e rótulos de produtos acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Missões (<code>/quests</code>): progresso e recompensas das missões acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Perfil (<code>/profile</code>): estrutura, títulos e informações pessoais acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Personagens (<code>/characters</code>): descrições e navegação acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Guia gramatical (<code>/guidebook</code>): título, ordem de leitura, acordions, h3 e contraste</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Detalhes de seção e listagem de seções: breadcrumb, nível CEFR, gramática e contraste corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Seleção de curso (<code>/choose-course</code>): acessibilidade na tela de escolha de novo idioma</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Configurações, avatar e página de atualizações de amigos com foco e estrutura corrigidos</span>
+                </li>
+            </ul>
+
+            <h3 class="category">Modais e amigos</h3>
+            <ul class="change-list" aria-label="Melhorias em modais e amigos">
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal "Segue / Seguidores" com foco gerenciado e conteúdo estruturado</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Seção/modal "Sugestões de amigos" com rótulos e navegação corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal "Convidar amigos" com foco gerenciado e link de convite acessível</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Página "Procurar amigos" com landmark e contraste corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de reportar usuário com rótulo em português (substitui genérico em inglês)</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de atualização de curso com conteúdo e foco acessíveis</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de revisão da lição com estrutura e rótulos corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de início do modo Lendário com foco e rótulos corrigidos</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de confirmação de remoção de curso com foco gerenciado</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal "Todos os idiomas" com foco gerenciado e lista de idiomas acessível</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de onboarding do xadrez com foco gerenciado</span>
+                </li>
+                <li>
+                    <span class="tag tag-fix">FIX</span>
+                    <span>Modal de confirmação de saída da lição com foco e opções acessíveis</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ── Problemas conhecidos ────────────────────────────── -->
+        <div class="version-block">
+            <h2>Problemas conhecidos</h2>
+
+            <div class="issue-block">
+                <h3 class="issue-title">Accordion com reprodução de áudio em lições</h3>
+                <p>Ao expandir o primeiro accordion, depois o segundo, e em seguida voltar para o primeiro, a reprodução de áudio pode parar de funcionar.</p>
+                <p>Esse comportamento é causado pelo próprio Duolingo e não pode ser corrigido pela extensão no momento.</p>
+            </div>
+
+            <div class="issue-block">
+                <h3 class="issue-title">Página inicial — ordem de leitura</h3>
+                <p>Após o ajuste de ordem de leitura da home, ao carregar a página inicialmente podem aparecer apenas:</p>
+                <ul>
+                    <li>menu lateral esquerdo;</li>
+                    <li>unidades/lições.</li>
+                </ul>
+                <p>A coluna da direita pode não ser renderizada imediatamente, sendo necessário realizar scroll para que ela apareça.</p>
+            </div>
+
+            <div class="issue-block">
+                <h3 class="issue-title">Página inicial — comportamento de foco</h3>
+                <p>Quando a página carrega:</p>
+                <ol>
+                    <li>o foco vai para a atividade não concluída;</li>
+                    <li>depois para a seção;</li>
+                    <li>depois retorna para a atividade não concluída.</li>
+                </ol>
+                <p>Esse é o comportamento padrão atual do Duolingo e não pode ser alterado pela extensão sem risco de regressões.</p>
+            </div>
+
+            <div class="issue-block">
+                <h3 class="issue-title">Mudanças de foco</h3>
+                <p>Durante recarregamento de tela, abertura ou fechamento de modais, mudança de página e execução de lições, o foco pode se perder com facilidade. Isso ocorre porque o Duolingo reconstrói partes do HTML dinamicamente via React, removendo e recriando elementos que estavam focados.</p>
+            </div>
+
+            <div class="issue-block">
+                <h3 class="issue-title">Criação e personalização de avatar</h3>
+                <p>As descrições de avatar, roupas e cores ainda estão genéricas e estão passando por revisão e refinamento. A tela de criação de avatar tem estrutura complexa que dificulta a criação de rótulos precisos.</p>
+            </div>
+        </div>
+
+        <!-- ── Em desenvolvimento ──────────────────────────────── -->
+        <div class="version-block">
+            <h2>Em desenvolvimento</h2>
+            <ul class="dev-list">
+                <li>Melhorias adicionais na página inicial (foco ao carregar, comportamento da sidebar).</li>
+                <li>Revisão completa das descrições acessíveis de avatar, roupas e seleção de cores.</li>
+                <li>Melhorias contínuas em gerenciamento de foco em modais e transições de página.</li>
+                <li>Aprimoramento do desafio de xadrez: modos de jogo adicionais, anúncios de captura e estado do tabuleiro.</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Duolingo A11y &mdash; Código aberto, feito para tornar o aprendizado acessível a todos.</p>
+        </footer>
+    </main>
+</body>
+</html>
