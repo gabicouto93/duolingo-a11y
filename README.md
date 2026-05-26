@@ -131,7 +131,7 @@ A extensão é composta por módulos JavaScript independentes, carregados como *
 
 Esta extensão ainda não está publicada na Chrome Web Store. Para instalá-la manualmente:
 
-1. Faça o download ou clone este repositório
+1. [Baixe o projeto clicando aqui](https://github.com/gabicouto93/duolingo-a11y/archive/refs/heads/main.zip) e descompacte a pasta
 2. Abra o Chrome e acesse `chrome://extensions`
 3. Ative o **Modo do desenvolvedor** (canto superior direito)
 4. Clique em **Carregar sem compactação** e selecione a pasta do projeto
@@ -159,13 +159,12 @@ Esta extensão ainda não está publicada na Chrome Web Store. Para instalá-la 
 
 ---
 
-## Uma esperança
+## Linguagens utilizadas
 
-O Duolingo tem o potencial de ser uma das ferramentas de aprendizado mais democráticas do mundo. Chegar até aqui — corrigindo problema por problema, tela por tela — deixa claro o quanto ainda precisa evoluir em acessibilidade.
-
-**Espero que um dia esta extensão não seja mais necessária.** Que a própria equipe do Duolingo incorpore essas correções ao produto, torne a plataforma verdadeiramente acessível e torne este projeto obsoleto.
-
-Até lá, esta extensão existe para que aprender um idioma seja possível.
+- **JavaScript** — toda a lógica da extensão (19 módulos)
+- **HTML** — página de novidades (`novidades.html`)
+- **CSS** — correções visuais e de contraste (`content.css`)
+- **JSON** — configuração da extensão (`manifest.json`)
 
 ---
 
